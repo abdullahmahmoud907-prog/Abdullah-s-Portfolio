@@ -7,6 +7,7 @@
 <meta name="description" content="Abdullah Mahmoud, marketing and content specialist in Cairo. Content, Meta ad campaigns and content plans for brands in Egypt, the UAE and Saudi Arabia.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800,900&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0E1318;--surface:#161D25;--surface2:#1F2934;--line:#2A3541;--text:#F1EDE6;--muted:#98A3AE;--amber:#F5A623;--amber-ink:#1A1206;--display:'Cabinet Grotesk',system-ui,sans-serif;--body:'Satoshi',system-ui,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -63,6 +64,18 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:7
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.05em}
 .hero h1 .ln>span{display:inline-block}
 .hero h1 .ln:nth-child(2)>span{color:var(--amber)}
+.hero h1{position:relative}
+.nl{display:block;transition:opacity .5s}
+.nl.alt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none}
+.nl.alt span{display:block;line-height:1}
+.nl.alt span+span{color:var(--amber)}
+.nl.script{font-family:'Great Vibes',cursive;font-weight:400;letter-spacing:0;font-size:1.02em}
+.nl.script span{line-height:1.02}
+.nl.script span+span{margin-left:.45em;margin-top:-.12em}
+.nl.ar{font-family:'Aref Ruqaa',serif;font-weight:700;letter-spacing:0;font-size:1em;flex-direction:row-reverse!important;justify-content:flex-end!important;align-items:center;gap:.28em;flex-wrap:wrap-reverse}
+.nl.ar span{line-height:1.3;direction:rtl;unicode-bidi:isolate}
+.nl.ar span+span{margin:0}
+.nl.base.out{opacity:0}
 .rot{font-family:var(--display);font-weight:800;font-size:clamp(24px,3vw,38px);margin:26px 0 14px;display:flex;gap:.3em;flex-wrap:wrap;line-height:1.15}
 .rot-box{position:relative;display:inline-block;overflow:hidden;height:1.15em;min-width:9em;vertical-align:bottom}
 .rot-box b{position:absolute;left:0;top:0;white-space:nowrap;color:var(--amber);font-weight:800}
@@ -267,7 +280,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <header class="hero" id="top"><div class="wrap">
 <div>
-<h1><span class="ln"><span>Abdullah</span></span><span class="ln"><span>Mahmoud</span></span></h1>
+<h1 aria-label="Abdullah Mahmoud"><span class="nl base" aria-hidden="true"><span class="ln"><span>Abdullah</span></span><span class="ln"><span>Mahmoud</span></span></span><span class="nl alt script" aria-hidden="true"><span>Abdullah</span><span>Mahmoud</span></span><span class="nl alt ar" aria-hidden="true" lang="ar"><span>عبدالله</span><span>محمود</span></span></h1>
 <p class="rot hero-in"><span>I make</span><span class="rot-box" id="rot"><b>content people watch</b></span></p>
 <p class="intro hero-in">Marketing and content specialist in Cairo. Content, Meta campaigns and the plans behind them, for brands in Egypt, the UAE and Saudi Arabia. Arabic and English.</p>
 <div class="btns hero-in"><a class="btn btn-main mag" href="#story">See the story</a><a class="btn btn-ghost mag" href="Abdullah_Mahmoud_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download CV</a></div>
@@ -447,8 +460,17 @@ const words=['content people watch','ads that bring leads','plans teams follow',
 setInterval(()=>{wi=(wi+1)%words.length;const old=rot.querySelector('b'),nw=document.createElement('b');nw.textContent=words[wi];rot.appendChild(nw);
 if(hasG&&!reduce){gsap.fromTo(nw,{yPercent:110},{yPercent:0,duration:.6,ease:'power3.out'});gsap.to(old,{yPercent:-110,duration:.6,ease:'power3.out',onComplete:()=>old.remove()})}else old.remove()},2400);
 
+/* name style cycle: grotesk -> handwritten -> arabic */
+function nameCycle(){if(!hasG||reduce)return;const base=$('.nl.base'),alts=[$('.nl.script'),$('.nl.ar')];let k=0;
+const show=el=>{const rtl=el.classList.contains('ar');gsap.set(el,{opacity:1,clipPath:rtl?'inset(-20% 0% -20% 100%)':'inset(-20% 100% -20% 0%)'});
+el.querySelectorAll('span').forEach((s,i)=>gsap.fromTo(s,{clipPath:rtl?'inset(-20% 0% -20% 100%)':'inset(-20% 100% -20% 0%)'},{clipPath:'inset(-20% 0% -20% 0%)',duration:1.3,delay:i*.55,ease:'power2.inOut'}));gsap.set(el,{clipPath:'none'})};
+const hide=el=>gsap.to(el,{opacity:0,y:-20,filter:'blur(8px)',duration:.5,ease:'power2.in',onComplete:()=>gsap.set(el,{y:0,filter:'none'})});
+const tick=()=>{const cur=k==0?base:alts[k-1];k=(k+1)%3;const nxt=k==0?base:alts[k-1];
+if(cur===base)base.classList.add('out');else hide(cur);
+setTimeout(()=>{if(nxt===base){base.classList.remove('out');gsap.fromTo('.nl.base .ln>span',{yPercent:110},{yPercent:0,duration:.9,ease:'power4.out',stagger:.1})}else show(nxt)},cur===base?450:550)};
+setInterval(tick,4200)}
 /* hero intro animation */
-function heroIn(){if(!hasG||reduce)return;gsap.from('.hero h1 .ln>span',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.12});gsap.from('.hero-in',{y:30,opacity:0,duration:1,ease:'power3.out',stagger:.1,delay:.35});gsap.from('.chip',{scale:.6,opacity:0,duration:.9,ease:'back.out(1.8)',stagger:.12,delay:.8})}
+function heroIn(){if(!hasG||reduce)return;gsap.from('.hero h1 .ln>span',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.12});gsap.from('.hero-in',{y:30,opacity:0,duration:1,ease:'power3.out',stagger:.1,delay:.35});gsap.from('.chip',{scale:.6,opacity:0,duration:.9,ease:'back.out(1.8)',stagger:.12,delay:.8});setTimeout(nameCycle,1500)}
 
 /* gate */
 const gate=$('#gate'),dot=$('#dot'),zf=$('#zf');let entered=false;
