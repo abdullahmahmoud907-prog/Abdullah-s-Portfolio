@@ -6,110 +6,147 @@
 <title>Abdullah Mahmoud | Marketing &amp; Content Specialist</title>
 <meta name="description" content="Abdullah Mahmoud, marketing and content specialist in Cairo. Content, Meta ad campaigns and content plans for brands in Egypt, the UAE and Saudi Arabia.">
 <link rel="preconnect" href="https://api.fontshare.com">
-<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800,900&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#10151B;--surface:#171E26;--surface2:#1E2731;--line:#29343F;--text:#EEEAE3;--muted:#96A1AC;--amber:#F2A93B;--amber-ink:#1A1206;--display:'Cabinet Grotesk',system-ui,sans-serif;--body:'Satoshi',system-ui,sans-serif}
+:root{--bg:#0E1318;--surface:#161D25;--surface2:#1F2934;--line:#2A3541;--text:#F1EDE6;--muted:#98A3AE;--amber:#F5A623;--amber-ink:#1A1206;--display:'Cabinet Grotesk',system-ui,sans-serif;--body:'Satoshi',system-ui,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font-family:var(--body);background:var(--bg);color:var(--text);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
-h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.05}
-section{padding:120px 0}
-.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px;flex-wrap:wrap}
-.head h2{font-size:clamp(40px,5.2vw,68px)}
-.head p{color:var(--muted);max-width:420px}
-nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(16,21,27,.88);backdrop-filter:blur(14px);border-color:var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
-.logo{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em}
-.logo span{color:var(--amber)}
-.links{display:flex;gap:30px;list-style:none;font-size:15px;color:var(--muted)}
-.links a:hover{color:var(--text)}
-.nav-cta{font-size:15px;font-weight:700;padding:9px 18px;border-radius:999px;background:var(--text);color:var(--bg)}
-.burger{display:none;background:none;border:0;color:var(--text);width:40px;height:40px;cursor:pointer}
-.hero{padding:150px 0 70px;min-height:100vh;display:flex;align-items:center}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:64px;align-items:center;width:100%}
-.hero h1{font-size:clamp(64px,10vw,136px);letter-spacing:-.045em;line-height:.92}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
-.hero h1 .ln span{display:block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.7,.1,1) forwards}
-.hero h1 .ln:nth-child(2) span{animation-delay:.12s;color:var(--amber)}
-@keyframes rise{to{transform:none}}
-.role{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.4vw,30px);margin:28px 0 14px;opacity:0;animation:fade .8s .45s forwards}
-.intro{color:var(--muted);max-width:520px;opacity:0;animation:fade .8s .55s forwards}
-.hero .btns{opacity:0;animation:fade .8s .65s forwards}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .2s,border-color .2s;font-family:var(--body)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:1}
+.kicker{font-size:15px;color:var(--amber);font-weight:700;margin-bottom:16px;display:block}
+@media (hover:hover) and (pointer:fine){body,a,button{cursor:none}}
+
+/* cursor */
+.cur,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:200;border-radius:50%;transform:translate(-50%,-50%)}
+.cur{width:8px;height:8px;background:var(--amber)}
+.cur-ring{width:40px;height:40px;border:1.5px solid rgba(241,237,230,.5);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--amber-ink);transition:width .3s,height .3s,background .3s,border-color .3s}
+.cur-ring.big{width:86px;height:86px;background:var(--amber);border-color:var(--amber)}
+.cur-ring span{opacity:0;transition:opacity .2s}
+.cur-ring.big span{opacity:1}
+@media not ((hover:hover) and (pointer:fine)){.cur,.cur-ring{display:none}}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:150;background:var(--bg);display:grid;place-items:center;overflow:hidden}
+#gate .g-text{position:absolute;top:18vh;left:0;right:0;text-align:center;padding:0 24px}
+#gate .g-text p{font-family:var(--display);font-weight:800;font-size:clamp(30px,5vw,64px);letter-spacing:-.03em;line-height:1.05}
+#gate .g-text p span{color:var(--amber)}
+#gate .g-hint{position:absolute;bottom:12vh;left:0;right:0;text-align:center;color:var(--muted);font-size:15px}
+#gate .g-skip{position:absolute;top:22px;right:24px;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--muted)}
+.g-dot{position:absolute;left:50%;top:58%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--amber);border:0;display:grid;place-items:center;color:var(--amber-ink);font-weight:800;font-size:13px;will-change:transform}
+.g-dot::before,.g-dot::after{content:'';position:absolute;inset:-14px;border-radius:50%;border:1.5px solid var(--amber);opacity:.5;animation:pulse 2.2s infinite}
+.g-dot::after{animation-delay:1.1s}
+@keyframes pulse{from{transform:scale(.8);opacity:.6}to{transform:scale(1.9);opacity:0}}
+.zoom-fill{position:fixed;left:0;top:0;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--amber);z-index:160;pointer-events:none;transform:scale(0)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:60;mix-blend-mode:difference}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
+.logo{font-family:var(--display);font-weight:900;font-size:22px;color:#fff}
+.links{display:flex;gap:30px;list-style:none;font-size:15px;color:#fff}
+.burger{display:none;background:none;border:0;color:#fff;width:40px;height:40px}
+.menu{position:fixed;inset:0;background:var(--amber);color:var(--amber-ink);z-index:70;display:flex;flex-direction:column;justify-content:center;padding:0 28px;gap:6px;clip-path:circle(0% at calc(100% - 44px) 38px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.menu.open{clip-path:circle(150% at calc(100% - 44px) 38px)}
+.menu a{font-family:var(--display);font-weight:900;font-size:48px;letter-spacing:-.03em}
+.menu .x{position:absolute;top:18px;right:22px;background:none;border:0;font-size:15px;font-weight:700}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 60px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;width:100%}
+.hero h1{font-size:clamp(66px,10.5vw,150px);font-weight:900;letter-spacing:-.05em;line-height:.88}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.05em}
+.hero h1 .ln>span{display:inline-block}
+.hero h1 .ln:nth-child(2)>span{color:var(--amber)}
+.rot{font-family:var(--display);font-weight:800;font-size:clamp(24px,3vw,38px);margin:26px 0 14px;display:flex;gap:.3em;flex-wrap:wrap;line-height:1.15}
+.rot-box{position:relative;display:inline-block;overflow:hidden;height:1.15em;min-width:9em;vertical-align:bottom}
+.rot-box b{position:absolute;left:0;top:0;white-space:nowrap;color:var(--amber);font-weight:800}
+.intro{color:var(--muted);max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px;border:0;background:none;will-change:transform}
 .btn svg{width:17px;height:17px}
 .btn-main{background:var(--amber);color:var(--amber-ink)}
-.btn-main:hover{transform:translateY(-2px)}
-.btn-ghost{border:1px solid var(--line);color:var(--text);background:none}
-.btn-ghost:hover{border-color:var(--muted)}
-.photo{position:relative;opacity:0;animation:fade 1s .3s forwards}
-.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:28px}
-.photo figcaption{position:absolute;left:-28px;bottom:32px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:14px;line-height:1.45;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.photo figcaption b{display:block;font-family:var(--display);font-size:17px}
-.photo figcaption i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ADE80;margin-right:7px}
-.logos{padding:0 0 30px}
-.logos p{color:var(--muted);font-size:14px;margin-bottom:18px}
-.strip{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.strip ul{display:flex;gap:18px;width:max-content;list-style:none;animation:slide 40s linear infinite}
+.btn-ghost{border:1px solid var(--line)}
+.stage{position:relative;perspective:1000px}
+.photo{border-radius:30px;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.chip{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 20px 50px rgba(0,0,0,.4);font-size:13px;color:var(--muted);line-height:1.3;will-change:transform}
+.chip b{display:block;font-family:var(--display);font-size:24px;color:var(--text);letter-spacing:-.02em}
+.chip.c1{left:-40px;top:12%}.chip.c2{right:-26px;top:46%}.chip.c3{left:-18px;bottom:8%}
+.chip.c2 b{color:var(--amber)}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--muted);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--amber),transparent);animation:cue 1.6s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* chapter 1: counter */
+.ch1{height:100svh;display:flex;align-items:center;overflow:hidden;position:relative}
+.ch1 .wrap{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.big-n{font-family:var(--display);font-weight:900;font-size:clamp(160px,30vw,420px);letter-spacing:-.06em;line-height:.8;color:var(--amber)}
+.big-l{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,34px);margin-top:18px}
+.steps{position:relative;height:220px}
+.step{position:absolute;inset:0;opacity:0}
+.step h3{font-size:clamp(30px,3.6vw,48px);margin-bottom:12px}
+.step p{color:var(--muted);max-width:440px}
+.bar{position:absolute;left:28px;right:28px;bottom:40px;height:2px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--amber)}
+
+/* results */
+.results{padding:40px 0 120px}
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.res{padding:30px 22px 30px 0;border-bottom:1px solid var(--line)}
+.res+.res{padding-left:22px;border-left:1px solid var(--line)}
+.res strong{display:block;font-family:var(--display);font-weight:900;font-size:clamp(38px,4.4vw,60px);letter-spacing:-.04em;line-height:1}
+.res span{color:var(--muted);font-size:15px;display:block;margin-top:10px}
+.res-note{color:var(--muted);font-size:14px;margin-top:16px}
+.res-note a{color:var(--amber);font-weight:700}
+
+/* markets */
+.markets{padding:60px 0 100px;overflow:hidden}
+.mk-row{font-family:var(--display);font-weight:900;font-size:clamp(70px,13vw,190px);letter-spacing:-.05em;line-height:.95;white-space:nowrap;will-change:transform}
+.mk-row span{color:transparent;-webkit-text-stroke:1.5px var(--line)}
+.mk-row em{font-style:normal;color:var(--text)}
+.mk-row .a{color:var(--amber)}
+.mk-cap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-top:40px;color:var(--muted)}
+.strip{overflow:hidden;margin-top:56px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.strip ul{display:flex;gap:18px;width:max-content;list-style:none;animation:slide 38s linear infinite}
 .strip:hover ul{animation-play-state:paused}
-.strip li{width:132px;height:84px;border-radius:14px;background:#fff;display:grid;place-items:center;padding:12px;overflow:hidden}
-.strip img{max-height:60px;max-width:100%;object-fit:contain}
+.strip li{width:140px;height:88px;border-radius:16px;background:#fff;display:grid;place-items:center;padding:12px;overflow:hidden;transition:transform .3s}
+.strip li:hover{transform:scale(1.08) rotate(-2deg)}
+.strip img{max-height:62px;max-width:100%;object-fit:contain}
 @keyframes slide{to{transform:translateX(-50%)}}
-.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px}
-.about h2{font-size:clamp(34px,4vw,52px);margin-bottom:24px}
-.about p{color:var(--muted);margin-bottom:18px;max-width:560px}
-.nums{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.num{padding:28px 0;border-bottom:1px solid var(--line)}
-.num:nth-child(odd){padding-right:24px;border-right:1px solid var(--line)}
-.num:nth-child(even){padding-left:24px}
-.num strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(38px,4.4vw,56px);letter-spacing:-.03em;line-height:1}
-.num span{display:block;color:var(--muted);font-size:15px;margin-top:8px}
-.note{color:var(--muted);font-size:14px;margin-top:18px}
-.note a{color:var(--amber);font-weight:700}
-.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.case{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:border-color .25s,transform .25s}
-.case:hover{border-color:var(--amber);transform:translateY(-4px)}
-.case-ic{width:46px;height:46px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;color:var(--amber);margin-bottom:6px}
-.case-ic svg{width:24px;height:24px}
-.case small{color:var(--muted);font-size:14px}
-.case h3{font-size:26px}
-.case p{color:var(--muted);font-size:15px}
-.case dl{display:flex;gap:24px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
-.case dt{font-family:var(--display);font-weight:800;font-size:22px}
-.case dd{color:var(--muted);font-size:13px}
-.case .go{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--amber)}
-.case .go svg{width:15px;height:15px;transition:transform .2s}
-.case:hover .go svg{transform:translate(2px,-2px)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
-.filters button{font:inherit;font-size:15px;font-weight:500;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;transition:.2s}
-.filters button:hover{color:var(--text)}
-.filters button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
-.filters sup{font-size:11px;margin-left:4px;opacity:.6}
-.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.w{display:flex;flex-direction:column;background:var(--surface);border-radius:20px;overflow:hidden;border:1px solid var(--line);transition:border-color .25s}
-.w:hover{border-color:var(--muted)}
+
+/* horizontal reel */
+.reel{height:100svh;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:center}
+.reel-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.reel-head h2{font-size:clamp(44px,6vw,84px)}
+.reel-count{white-space:nowrap;font-family:var(--display);font-weight:800;font-size:22px;color:var(--muted)}
+.reel-count b{color:var(--amber)}
+.track{display:flex;gap:26px;padding-left:max(28px,calc((100vw - 1240px)/2 + 28px));will-change:transform;width:max-content}
+.r-card{width:clamp(260px,24vw,330px);flex:none}
+.hint{color:var(--muted);font-size:14px;margin-top:26px}
+
+/* cards */
+.w{display:flex;flex-direction:column;background:var(--surface);border-radius:22px;overflow:hidden;border:1px solid var(--line);transition:border-color .25s}
+.w:hover{border-color:var(--amber)}
 .w[hidden]{display:none}
-.w.in{animation:fade .45s both}
 .w-media{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--surface2)}
-.w-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.1,1)}
-.w:hover .w-media img{transform:scale(1.04)}
-.w-play{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:rgba(16,21,27,.75);backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff}
+.w-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.1,1)}
+.w:hover .w-media img{transform:scale(1.07)}
+.w-play{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:rgba(14,19,24,.75);backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff}
 .w-play svg{width:16px;height:16px;margin-left:2px}
-.w-report{display:flex;flex-direction:column;justify-content:flex-start;padding:28px;background:linear-gradient(160deg,#21303B,#141B22)}
-.rp-n{font-family:var(--display);font-weight:800;font-size:54px;letter-spacing:-.03em;color:var(--amber);line-height:1}
-.rp-l{color:var(--muted);margin-top:6px;font-size:14px}
+.w-report{display:flex;flex-direction:column;justify-content:flex-start;padding:26px;background:linear-gradient(160deg,#22323E,#131A21)}
 .rp-bars{display:flex;align-items:flex-end;gap:14px;height:46%;margin-bottom:10px}
-.rp-bars span{flex:1;height:var(--h);background:linear-gradient(180deg,var(--amber),rgba(242,169,59,.25));border-radius:8px 8px 2px 2px;position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding-top:8px}
+.rp-bars span{flex:1;height:var(--h);background:linear-gradient(180deg,var(--amber),rgba(245,166,35,.25));border-radius:8px 8px 2px 2px;position:relative;display:flex;justify-content:center;padding-top:8px;transform-origin:bottom}
 .rp-bars b{font-family:var(--display);font-size:16px;color:var(--amber-ink)}
 .rp-bars i{position:absolute;bottom:-22px;font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap}
 .rp-bars+.rp-l{margin-top:28px;margin-bottom:auto}
-.w-report .rp-n{font-size:44px}
+.rp-n{font-family:var(--display);font-weight:900;font-size:44px;letter-spacing:-.03em;color:var(--amber);line-height:1}
+.rp-l{color:var(--muted);margin-top:6px;font-size:14px}
 .w-body{padding:18px 20px 22px}
 .w-meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;margin-bottom:8px}
 .w-plat{width:18px;height:18px;color:var(--text);display:inline-flex}
@@ -118,100 +155,189 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:7
 .w h3{font-size:21px;letter-spacing:-.01em;line-height:1.2}
 .w-brand{color:var(--muted);font-size:14.5px;margin-top:6px}
 .w-kpi{display:block;color:var(--amber);font-weight:700;margin-top:4px}
+
+/* sections */
+section.pad{padding:130px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:50px;flex-wrap:wrap}
+.head h2{font-size:clamp(44px,6vw,84px)}
+.head p{color:var(--muted);max-width:420px}
+.split-words .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.split-words .wd>span{display:inline-block}
+
+/* cases */
+.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.case{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px;overflow:hidden;transition:border-color .3s}
+.case::before{content:'';position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.22),transparent 70%);left:var(--x,50%);top:var(--y,50%);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s;pointer-events:none}
+.case:hover{border-color:rgba(245,166,35,.6)}
+.case:hover::before{opacity:1}
+.case>*{position:relative}
+.case-ic{width:48px;height:48px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;color:var(--amber);margin-bottom:6px}
+.case-ic svg{width:24px;height:24px}
+.case small{color:var(--muted);font-size:14px}
+.case h3{font-size:27px}
+.case p{color:var(--muted);font-size:15px}
+.case dl{display:flex;gap:24px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.case dt{font-family:var(--display);font-weight:900;font-size:23px}
+.case dd{color:var(--muted);font-size:13px}
+.case .go{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--amber)}
+.case .go svg{width:15px;height:15px;transition:transform .2s}
+.case:hover .go svg{transform:translate(3px,-3px)}
+
+/* all work */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.filters button{font-size:15px;font-weight:500;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:9px 18px;transition:.2s}
+.filters button:hover{color:var(--text)}
+.filters button[aria-pressed=true]{background:var(--amber);color:var(--amber-ink);border-color:var(--amber)}
+.filters sup{font-size:11px;margin-left:4px;opacity:.7}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .more{display:flex;justify-content:center;margin-top:36px}
 .more[hidden]{display:none}
-.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.brand{border-top:2px solid var(--line);padding-top:24px}
-.brand img{width:56px;height:56px;border-radius:14px;object-fit:cover;margin-bottom:18px}
-.brand h3{font-size:28px}
+
+/* services accordion */
+.svc{border-top:1px solid var(--line)}
+.s{border-bottom:1px solid var(--line)}
+.s-top{width:100%;display:flex;align-items:center;gap:22px;padding:28px 0;background:none;border:0;text-align:left}
+.s-ic{color:var(--amber);flex:none}
+.s-ic svg{width:34px;height:34px}
+.s-top h3{font-size:clamp(28px,4vw,54px);flex:1;transition:transform .4s cubic-bezier(.2,.7,.1,1),color .3s}
+.s-top .pl{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:transform .4s,background .3s}
+.s-top .pl svg{width:16px;height:16px}
+.s:hover .s-top h3{transform:translateX(14px);color:var(--amber)}
+.s.open .pl{transform:rotate(45deg);background:var(--amber);color:var(--amber-ink);border-color:var(--amber)}
+.s-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.1,1)}
+.s.open .s-body{grid-template-rows:1fr}
+.s-body>div{overflow:hidden}
+.s-body .in{display:flex;justify-content:space-between;gap:30px;padding:0 0 30px 56px;flex-wrap:wrap}
+.s-body p{color:var(--muted);max-width:560px}
+.s-body a{font-weight:700;color:var(--amber);display:inline-flex;gap:6px;align-items:center}
+.s-body a svg{width:15px;height:15px}
+.tools{margin-top:56px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools span{font-size:14.5px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:.25s}
+.tools span:hover{border-color:var(--amber);color:var(--text);transform:translateY(-3px)}
+.tools b{font-family:var(--display);font-size:18px;margin-right:10px}
+
+/* brands */
+.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.brand{border-top:2px solid var(--line);padding-top:24px;transition:border-color .3s}
+.brand:hover{border-color:var(--amber)}
+.brand img{width:58px;height:58px;border-radius:14px;object-fit:cover;margin-bottom:18px}
+.brand h3{font-size:30px}
 .brand .r{color:var(--amber);font-weight:700;font-size:15px;margin:6px 0 2px}
 .brand .d{color:var(--muted);font-size:14px;margin-bottom:14px}
 .brand p{color:var(--muted);font-size:15.5px}
 .brand a{display:inline-flex;gap:6px;align-items:center;margin-top:14px;font-weight:700;font-size:15px}
 .brand a svg{width:14px;height:14px}
-.svc{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.s{padding:34px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s}
-.s:hover{background:var(--surface)}
-.s-ic{color:var(--amber);margin-bottom:22px}
-.s-ic svg{width:32px;height:32px}
-.s h3{font-size:24px;margin-bottom:10px}
-.s p{color:var(--muted);font-size:15.5px}
-.s .proof{margin-top:16px;font-size:14px}
-.s .proof a{color:var(--text);font-weight:700;border-bottom:1px solid var(--line)}
-.s .proof a:hover{border-color:var(--amber)}
-.tools{margin-top:56px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.tools span{font-size:14.5px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.tools b{font-family:var(--display);font-size:18px;margin-right:10px}
-.contact{padding:140px 0 100px}
-.contact h2{font-size:clamp(46px,7.4vw,104px);letter-spacing:-.04em;line-height:.95;max-width:980px}
-.contact h2 span{color:var(--amber)}
+
+/* contact */
+.contact{padding:150px 0 90px;overflow:hidden}
+.c-marq{font-family:var(--display);font-weight:900;font-size:clamp(80px,15vw,220px);letter-spacing:-.05em;line-height:.9;white-space:nowrap;will-change:transform}
+.c-marq span{color:var(--amber)}
+.c-marq em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--line)}
+.contact .wrap{margin-top:50px}
+.contact p{color:var(--muted);max-width:560px;font-size:19px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.1,1)}
-.rv.on{opacity:1;transform:none}
-@media (max-width:980px){.cases-grid,.work-grid,.brands,.svc{grid-template-columns:1fr 1fr}.about .wrap{grid-template-columns:1fr;gap:40px}}
-@media (max-width:760px){section{padding:84px 0}.wrap{padding:0 20px}.links,.nav-cta{display:none}.burger{display:block}
-nav.open{background:var(--bg)}
-nav.open .links{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--bg);padding:24px 20px;border-bottom:1px solid var(--line);font-size:18px;gap:18px}
-.hero{padding:110px 0 40px;min-height:auto}.hero .wrap{grid-template-columns:1fr;gap:40px}.photo{max-width:340px}.photo figcaption{left:16px;bottom:16px}
-.cases-grid,.work-grid,.brands,.svc{grid-template-columns:1fr}.work-grid{gap:16px}.w-media{aspect-ratio:1/1}.head{margin-bottom:32px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .ln span,.role,.intro,.hero .btns,.photo,.rv{opacity:1;transform:none}}
+
+@media (max-width:980px){.cases-grid,.work-grid,.brands{grid-template-columns:1fr 1fr}.res-grid{grid-template-columns:1fr 1fr}.res:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:760px){.wrap{padding:0 20px}section.pad{padding:90px 0}.links{display:none}.burger{display:block}
+.hero{padding:96px 0 70px}.hero .wrap{grid-template-columns:1fr;gap:44px}.stage{max-width:330px;margin:0 auto}.chip.c1{left:-14px}.chip.c2{right:-12px}.chip.c3{left:-8px}
+.ch1 .wrap{grid-template-columns:1fr;gap:10px}.steps{height:190px}
+.cases-grid,.work-grid,.brands{grid-template-columns:1fr}.w-media{aspect-ratio:1/1}.r-card .w-media{aspect-ratio:4/5}
+.s-body .in{padding-left:0}.rot{font-size:24px}.rot-box{display:block;width:100%;min-width:0}.reel{padding-top:70px}.reel-head h2{font-size:38px}.reel-head{margin-bottom:22px}.s-top{gap:14px}.s-ic svg{width:26px;height:26px}.res strong{font-size:40px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<nav id="nav"><div class="wrap">
-<a class="logo" href="#top">Abdullah<span>.</span></a>
-<ul class="links"><li><a href="#about">About</a></li><li><a href="#cases">Case files</a></li><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="ai-cases.html">AI reels</a></li></ul>
-<a class="nav-cta" href="#contact">Get in touch</a>
-<button class="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg></button>
+<body class="locked">
+<div class="cur"></div><div class="cur-ring"><span>View</span></div>
+
+<div id="gate" role="dialog" aria-label="Intro">
+<button class="g-skip" id="skip">Skip intro</button>
+<div class="g-text"><p>Most portfolios show posts.</p><p>This one shows <span>what they did.</span></p></div>
+<button class="g-dot" id="dot" aria-label="Enter the portfolio">START</button>
+<div class="g-hint" id="ghint">Tap the dot to start</div>
+</div>
+<div class="zoom-fill" id="zf"></div>
+
+<nav><div class="wrap">
+<a class="logo" href="#top">Abdullah.</a>
+<ul class="links"><li><a href="#story">Story</a></li><li><a href="#reel">Work</a></li><li><a href="#cases">Case files</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul>
+<button class="burger" id="burger" aria-label="Open menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></nav>
+<div class="menu" id="menu"><button class="x" id="mx">Close</button><a href="#story">Story</a><a href="#reel">Work</a><a href="#cases">Case files</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
 
 <header class="hero" id="top"><div class="wrap">
 <div>
 <h1><span class="ln"><span>Abdullah</span></span><span class="ln"><span>Mahmoud</span></span></h1>
-<p class="role">Marketing &amp; content specialist</p>
-<p class="intro">I plan content, run Meta campaigns and write the content plans behind them, for brands in Egypt, the UAE and Saudi Arabia. Arabic and English.</p>
-<div class="btns"><a class="btn btn-main" href="#cases">See case files</a><a class="btn btn-ghost" href="#work">Browse work</a><a class="btn btn-ghost" href="Abdullah_Mahmoud_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download CV</a></div>
+<p class="rot hero-in"><span>I make</span><span class="rot-box" id="rot"><b>content people watch</b></span></p>
+<p class="intro hero-in">Marketing and content specialist in Cairo. Content, Meta campaigns and the plans behind them, for brands in Egypt, the UAE and Saudi Arabia. Arabic and English.</p>
+<div class="btns hero-in"><a class="btn btn-main mag" href="#story">See the story</a><a class="btn btn-ghost mag" href="Abdullah_Mahmoud_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download CV</a></div>
 </div>
-<figure class="photo"><img src="assets/abdullah.jpg" alt="Abdullah Mahmoud"><figcaption><b>Based in Cairo</b><i></i>Open to new roles, on-site or remote</figcaption></figure>
-</div></header>
+<div class="stage hero-in" id="stage">
+<div class="photo" id="photo"><img src="assets/abdullah.jpg" alt="Abdullah Mahmoud"></div>
+<div class="chip c1" data-depth="40"><b>2.67M</b>Facebook views in 4 months</div>
+<div class="chip c2" data-depth="-55"><b>345</b>chats from one campaign</div>
+<div class="chip c3" data-depth="25"><b>3 markets</b>Egypt, UAE, KSA</div>
+</div>
+</div>
+<div class="scroll-cue"><span>Scroll</span><i></i></div>
+</header>
 
-<div class="logos"><div class="wrap"><p>Brands I've worked on</p></div><div class="strip"><ul><li><img src="assets/logo-compuart.jpg" alt="CompuArt"></li><li><img src="assets/logo-nervehq-by-compuart.jpg" alt="NerveHQ by CompuArt"></li><li><img src="assets/logo-mimi-s-dough.jpg" alt="Mimi's Dough"></li><li><img src="assets/logo-tyresonline.png" alt="TyresOnline"></li><li><img src="assets/logo-darak.jpg" alt="Darak"></li><li><img src="assets/logo-11-11-production-house.jpg" alt="11:11 Production House"></li><li><img src="assets/logo-ciib.png" alt="CIIB"></li><li><img src="assets/logo-mta-travel.png" alt="MTA Travel"></li><li><img src="assets/logo-compuart.jpg" aria-hidden="true" alt="CompuArt"></li><li><img src="assets/logo-nervehq-by-compuart.jpg" aria-hidden="true" alt="NerveHQ by CompuArt"></li><li><img src="assets/logo-mimi-s-dough.jpg" aria-hidden="true" alt="Mimi's Dough"></li><li><img src="assets/logo-tyresonline.png" aria-hidden="true" alt="TyresOnline"></li><li><img src="assets/logo-darak.jpg" aria-hidden="true" alt="Darak"></li><li><img src="assets/logo-11-11-production-house.jpg" aria-hidden="true" alt="11:11 Production House"></li><li><img src="assets/logo-ciib.png" aria-hidden="true" alt="CIIB"></li><li><img src="assets/logo-mta-travel.png" aria-hidden="true" alt="MTA Travel"></li></ul></div></div>
+<section class="ch1" id="story"><div class="wrap">
+<div><span class="kicker">July 2026, CompuArt</span><div class="big-n" id="bign">1</div><div class="big-l" id="bigl">video a month</div></div>
+<div class="steps">
+<div class="step"><h3>One marketer. One video a month.</h3><p>I joined CompuArt as the only marketer. Content was random and video was rare.</p></div>
+<div class="step"><h3>A calendar, then a system.</h3><p>A weekly content calendar, scripts in Arabic and English, and a rule sheet for AI product reels.</p></div>
+<div class="step"><h3>Faces on camera.</h3><p>The team became the talent. I wrote the scripts and worked with our editor on every cut.</p></div>
+<div class="step"><h3>39 videos in November.</h3><p>Same team, same budget range. The difference was the system.</p></div>
+</div>
+</div><div class="bar"><i id="bar"></i></div></section>
 
-<section class="about" id="about"><div class="wrap">
-<div class="rv">
-<h2>One marketer, a lot of output</h2>
-<p>I'm the only marketer at CompuArt, a Cairo tech company that sells PC builds to gamers, IT services to companies, and NerveHQ, an AI product for business owners. I run the content calendar, write scripts and captions in Arabic and English, work with our editor on talking-head videos, make AI product reels from real product photos, and run the Meta campaigns.</p>
-<p>We went from 1 video a month to 39 in November. Before CompuArt I ran social media for TyresOnline in the UAE, Saudi Arabia and Egypt, and I still handle a bakery called Mimi's Dough.</p>
+<section class="results"><div class="wrap">
+<div class="res-grid">
+<div class="res"><strong data-n="2.67M">2.67M</strong><span>Facebook views, Aug to Nov (+219%)</span></div>
+<div class="res"><strong data-n="2,731">2,731</strong><span>Leads from Meta ads (+170%)</span></div>
+<div class="res"><strong data-n="+159%">+159%</strong><span>New Facebook follows</span></div>
+<div class="res"><strong data-n="-52%">-52%</strong><span>NerveHQ cost per lead in a month</span></div>
 </div>
-<div class="rv">
-<div class="nums">
-<div class="num"><strong data-n="2.67M">2.67M</strong><span>Facebook views, Aug to Nov 2026 (+219%)</span></div>
-<div class="num"><strong data-n="2,731">2,731</strong><span>Leads from Meta ads (+170%)</span></div>
-<div class="num"><strong data-n="39">39</strong><span>Videos published in November</span></div>
-<div class="num"><strong data-n="-52%">-52%</strong><span>NerveHQ cost per lead in one month</span></div>
-</div>
-<p class="note">Compared with April to July. The ad budget also went up, and views include paid views. <a href="compuart-case.html">Read the full case study</a></p>
-</div>
+<p class="res-note">Compared with April to July 2026. The ad budget also went up, and views include paid views. <a href="compuart-case.html">Read the full case study</a></p>
 </div></section>
 
-<section id="cases"><div class="wrap">
-<div class="head rv"><h2>Case files</h2><p>The thinking behind the posts. Reports, plans and strategies you can open and read.</p></div>
+<section class="markets"><div>
+<div class="mk-row" id="mk1"><span>Cairo </span><em>Egypt </em><span>Dubai </span><em class="a">UAE </em><span>Riyadh </span><em>Egypt </em><span>Cairo </span></div>
+<div class="mk-row" id="mk2"><em>Saudi Arabia </em><span>Jeddah </span><em class="a">Egypt </em><span>Abu Dhabi </span><em>UAE </em><span>Giza </span></div>
+</div><div class="wrap"><div class="mk-cap"><span>Three markets, two languages, brands from tyres to travel to AI software.</span><span>Brands I've worked on</span></div></div>
+<div class="strip"><ul><li><img src="assets/logo-compuart.jpg" alt="CompuArt"></li><li><img src="assets/logo-nervehq-by-compuart.jpg" alt="NerveHQ by CompuArt"></li><li><img src="assets/logo-mimi-s-dough.jpg" alt="Mimi's Dough"></li><li><img src="assets/logo-tyresonline.png" alt="TyresOnline"></li><li><img src="assets/logo-darak.jpg" alt="Darak"></li><li><img src="assets/logo-11-11-production-house.jpg" alt="11:11 Production House"></li><li><img src="assets/logo-ciib.png" alt="CIIB"></li><li><img src="assets/logo-mta-travel.png" alt="MTA Travel"></li><li><img src="assets/logo-compuart.jpg" aria-hidden="true" alt="CompuArt"></li><li><img src="assets/logo-nervehq-by-compuart.jpg" aria-hidden="true" alt="NerveHQ by CompuArt"></li><li><img src="assets/logo-mimi-s-dough.jpg" aria-hidden="true" alt="Mimi's Dough"></li><li><img src="assets/logo-tyresonline.png" aria-hidden="true" alt="TyresOnline"></li><li><img src="assets/logo-darak.jpg" aria-hidden="true" alt="Darak"></li><li><img src="assets/logo-11-11-production-house.jpg" aria-hidden="true" alt="11:11 Production House"></li><li><img src="assets/logo-ciib.png" aria-hidden="true" alt="CIIB"></li><li><img src="assets/logo-mta-travel.png" aria-hidden="true" alt="MTA Travel"></li></ul></div>
+</section>
+
+<section class="reel" id="reel"><div class="wrap"><div class="reel-head"><div><span class="kicker">Selected work</span><h2>The work, up close</h2></div><div class="reel-count"><b id="rc">01</b> / 10</div></div></div>
+<div class="track" id="track"><a class="w r-card" href="paid_campaign_report_1111.pdf" target="_blank" rel="noopener" data-type="ads"><div class="w-media w-report"><div class="rp-bars"><span style="--h:39%"><b>7.73</b><i>Image v2</i></span><span style="--h:62%"><b>12.26</b><i>Video</i></span><span style="--h:100%"><b>19.66</b><i>Image v1</i></span></div><span class="rp-l">Cost per conversation by ad, EGP</span><span class="rp-n">EGP 10.65</span><span class="rp-l">average, 345 conversations</span></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="PDF report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span>Meta ads report</span><span class="w-dot"></span><span>Egypt</span></div><h3>Scriptwriting course campaign</h3><p class="w-brand">11:11 Production<span class="w-kpi">345 conversations at EGP 10.65 each</span></p></div></a>
+<a class="w r-card" href="https://www.instagram.com/tyresonlineuae/reel/DUyGcZiAUTH/" target="_blank" rel="noopener" data-type="video"><div class="w-media"><img src="work/DUyGcZiAUTH.jpg" alt="The AED 200 you &quot;saved&quot;" loading="lazy"></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Reel</span><span class="w-dot"></span><span>UAE</span></div><h3>The AED 200 you &quot;saved&quot;</h3><p class="w-brand">TyresOnline</p></div></a>
+<a class="w r-card" href="https://www.tiktok.com/@darak.ksa/video/7628234200277191952" target="_blank" rel="noopener" data-type="ai video"><div class="w-media"><img src="work/7628234200277191952.jpg" alt="Coffee machine product video" loading="lazy"></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3A6.2 6.2 0 1 1 10.4 9v3.3a3 3 0 1 0 2.9 3V3h3.3z"/></svg></span><span>AI video</span><span class="w-dot"></span><span>Saudi Arabia</span></div><h3>Coffee machine product video</h3><p class="w-brand">Darak</p></div></a>
+<a class="w r-card" href="https://www.facebook.com/956356331090944/posts/1505191961651960" target="_blank" rel="noopener" data-type="video"><div class="w-media"><img src="assets/work-nerve-2.jpg" alt="NerveHQ for Software Houses" loading="lazy"><span class="w-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.5h-3c-3.3 0-4 2.4-4 4v2H8v3.4h2V22h4V11.9h2.7l.4-3.4H14z"/></svg></span><span>Explainer video</span><span class="w-dot"></span><span>Egypt</span></div><h3>NerveHQ for Software Houses</h3><p class="w-brand">NerveHQ<span class="w-kpi">61K+ views · 4.5K+ ThruPlays</span></p></div></a>
+<a class="w r-card" href="https://www.instagram.com/tyresonline.eg/reel/DVBw_heE3LT/" target="_blank" rel="noopener" data-type="video"><div class="w-media"><img src="work/DVBw_heE3LT.jpg" alt="What the numbers on your tyre mean" loading="lazy"></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Reel</span><span class="w-dot"></span><span>Egypt</span></div><h3>What the numbers on your tyre mean</h3><p class="w-brand">TyresOnline</p></div></a>
+<a class="w r-card" href="https://www.instagram.com/eleveneleven.productions/reel/DXZy19Qj13O/" target="_blank" rel="noopener" data-type="video ai"><div class="w-media"><img src="work/DXZy19Qj13O.jpg" alt="Director and actor: a trust thing" loading="lazy"></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Reel</span><span class="w-dot"></span><span>Egypt</span></div><h3>Director and actor: a trust thing</h3><p class="w-brand">11:11 Production</p></div></a>
+<a class="w r-card" href="https://www.instagram.com/elmariamtravelagency/reel/DVf0LGRlaLU/" target="_blank" rel="noopener" data-type="video"><div class="w-media"><img src="work/DVf0LGRlaLU.jpg" alt="Dahab is calling" loading="lazy"></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Reel</span><span class="w-dot"></span><span>Egypt</span></div><h3>Dahab is calling</h3><p class="w-brand">MTA Travel</p></div></a>
+<a class="w r-card" href="ai-cases.html" target="_blank" rel="noopener" data-type="ai video"><div class="w-media"><img src="ai-cases/art_poster.jpg" alt="ART Performance build: AI product reel" loading="lazy"><span class="w-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="Case page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></span><span>AI reel</span><span class="w-dot"></span><span>Egypt</span></div><h3>ART Performance build: AI product reel</h3><p class="w-brand">CompuArt</p></div></a>
+<a class="w r-card" href="https://www.instagram.com/tyresonlineuae/p/DXHxFrVD1N0/" target="_blank" rel="noopener" data-type="design"><div class="w-media"><img src="work/DXHxFrVD1N0.jpg" alt="Driving the future: sustainable tyres" loading="lazy"></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Post</span><span class="w-dot"></span><span>UAE</span></div><h3>Driving the future: sustainable tyres</h3><p class="w-brand">TyresOnline</p></div></a>
+<a class="w r-card" href="https://www.instagram.com/tyresonline.eg/p/DW6m2WejgN8/" target="_blank" rel="noopener" data-type="design"><div class="w-media"><img src="work/DW6m2WejgN8.jpg" alt="Open late on the Ring Road" loading="lazy"></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Post</span><span class="w-dot"></span><span>Egypt</span></div><h3>Open late on the Ring Road</h3><p class="w-brand">TyresOnline</p></div></a></div>
+<div class="wrap"><p class="hint">Keep scrolling to move through the work. Tap a card to open the real post.</p></div>
+</section>
+
+<section class="pad" id="cases"><div class="wrap">
+<div class="head"><h2 class="split-words">The thinking behind it</h2><p>Reports, plans and strategies you can open and read.</p></div>
 <div class="cases-grid">
-<a class="case rv" href="paid_campaign_report_1111.pdf" target="_blank"><div class="case-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><small>Paid ads report</small><h3>11:11 Production House</h3><p>Messaging campaign for a scriptwriting course in Cairo: setup, results, ad-by-ad comparison and what I'd change next time.</p><dl><div><dt data-n="345">345</dt><dd>conversations</dd></div><div><dt>10.65</dt><dd>EGP each</dd></div><div><dt data-n="40,802">40,802</dt><dd>people reached</dd></div></dl><span class="go">Open report <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
-<a class="case rv" href="compuart-case.html" target="_blank"><div class="case-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div><small>Results case study</small><h3>CompuArt &amp; NerveHQ</h3><p>Four months as the only marketer: content system, video pipeline, split lead campaigns and qualifying forms.</p><dl><div><dt>+219%</dt><dd>FB views</dd></div><div><dt>+170%</dt><dd>Meta leads</dd></div><div><dt>-52%</dt><dd>NerveHQ CPL</dd></div></dl><span class="go">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
-<a class="case rv" href="tyresonline_content_plan.pdf" target="_blank"><div class="case-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M13.5 14h3M7.5 17h3"/></svg></div><small>Content plan</small><h3>TyresOnline Egypt</h3><p>February and Ramadan 2026: content pillars, the post-by-post calendar, formats and captions.</p><dl><div><dt>2</dt><dd>months planned</dd></div><div><dt>Ramadan</dt><dd>campaign</dd></div></dl><span class="go">Open plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
-<a class="case rv" href="https://drive.google.com/file/d/1ofyDsMPeuynmiC-nVcT2rOlAGccxwxdl/view" target="_blank"><div class="case-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div><small>Brand strategy</small><h3>TyresOnline KSA &amp; Egypt</h3><p>The strategy for launching in Saudi Arabia and Egypt: audience, positioning, tone of voice and channels.</p><dl><div><dt>KSA</dt><dd>launch</dd></div><div><dt>Egypt</dt><dd>launch</dd></div></dl><span class="go">Open strategy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
-<a class="case rv" href="ciib_strategy.html" target="_blank"><div class="case-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div><small>Content strategy</small><h3>CIIB</h3><p>A 4-week launch plan with goals, content pillars, the weekly schedule and the posts themselves.</p><dl><div><dt>4</dt><dd>weeks</dd></div><div><dt>Full</dt><dd>calendar</dd></div></dl><span class="go">Open strategy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
-<a class="case rv" href="ai-cases.html"><div class="case-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></div><small>AI production</small><h3>AI product reels</h3><p>How I turn real product photos into hero stills and reels, including the shots I threw away and why.</p><dl><div><dt>3</dt><dd>reel breakdowns</dd></div></dl><span class="go">See the process <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+<a class="case zc" href="paid_campaign_report_1111.pdf" target="_blank" data-cur="Open"><div class="case-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><small>Paid ads report</small><h3>11:11 Production House</h3><p>Messaging campaign for a scriptwriting course in Cairo: setup, results, ad-by-ad comparison and what I'd change next time.</p><dl><div><dt data-n="345">345</dt><dd>conversations</dd></div><div><dt>10.65</dt><dd>EGP each</dd></div><div><dt data-n="40,802">40,802</dt><dd>people reached</dd></div></dl><span class="go">Open report <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+<a class="case zc" href="compuart-case.html" target="_blank" data-cur="Read"><div class="case-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div><small>Results case study</small><h3>CompuArt &amp; NerveHQ</h3><p>Four months as the only marketer: content system, video pipeline, split lead campaigns and qualifying forms.</p><dl><div><dt>+219%</dt><dd>FB views</dd></div><div><dt>+170%</dt><dd>Meta leads</dd></div><div><dt>-52%</dt><dd>NerveHQ CPL</dd></div></dl><span class="go">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+<a class="case zc" href="tyresonline_content_plan.pdf" target="_blank" data-cur="Open"><div class="case-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M13.5 14h3M7.5 17h3"/></svg></div><small>Content plan</small><h3>TyresOnline Egypt</h3><p>February and Ramadan 2026: content pillars, the post-by-post calendar, formats and captions.</p><dl><div><dt>2</dt><dd>months planned</dd></div><div><dt>Ramadan</dt><dd>campaign</dd></div></dl><span class="go">Open plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+<a class="case zc" href="https://drive.google.com/file/d/1ofyDsMPeuynmiC-nVcT2rOlAGccxwxdl/view" target="_blank" data-cur="Open"><div class="case-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div><small>Brand strategy</small><h3>TyresOnline KSA &amp; Egypt</h3><p>The strategy for launching in Saudi Arabia and Egypt: audience, positioning, tone of voice and channels.</p><dl><div><dt>KSA</dt><dd>launch</dd></div><div><dt>Egypt</dt><dd>launch</dd></div></dl><span class="go">Open strategy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+<a class="case zc" href="ciib_strategy.html" target="_blank" data-cur="Open"><div class="case-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div><small>Content strategy</small><h3>CIIB</h3><p>A 4-week launch plan with goals, content pillars, the weekly schedule and the posts themselves.</p><dl><div><dt>4</dt><dd>weeks</dd></div><div><dt>Full</dt><dd>calendar</dd></div></dl><span class="go">Open strategy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+<a class="case zc" href="ai-cases.html" data-cur="See"><div class="case-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></div><small>AI production</small><h3>AI product reels</h3><p>How I turn real product photos into hero stills and reels, including the shots I threw away and why.</p><dl><div><dt>3</dt><dd>reel breakdowns</dd></div></dl><span class="go">See the process <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
 </div>
 </div></section>
 
-<section id="work"><div class="wrap">
-<div class="head rv"><h2>Selected work</h2><p>Real posts, reels and ads. Each card shows the brand, the platform and the market it ran in.</p></div>
-<div class="filters" role="group" aria-label="Filter work">
-<button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="video">Reels &amp; video</button><button aria-pressed="false" data-f="design">Posts &amp; design</button><button aria-pressed="false" data-f="ai">AI content</button><button aria-pressed="false" data-f="ads">Paid ads</button>
-</div>
+<section class="pad" id="work" style="padding-top:40px"><div class="wrap">
+<div class="head"><h2 class="split-words">Everything, by type</h2><p>Each card shows the brand, the platform and the market it ran in.</p></div>
+<div class="filters" role="group" aria-label="Filter work"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="video">Reels &amp; video</button><button aria-pressed="false" data-f="design">Posts &amp; design</button><button aria-pressed="false" data-f="ai">AI content</button><button aria-pressed="false" data-f="ads">Paid ads</button></div>
 <div class="work-grid" id="grid"><a class="w" href="paid_campaign_report_1111.pdf" target="_blank" rel="noopener" data-type="ads"><div class="w-media w-report"><div class="rp-bars"><span style="--h:39%"><b>7.73</b><i>Image v2</i></span><span style="--h:62%"><b>12.26</b><i>Video</i></span><span style="--h:100%"><b>19.66</b><i>Image v1</i></span></div><span class="rp-l">Cost per conversation by ad, EGP</span><span class="rp-n">EGP 10.65</span><span class="rp-l">average, 345 conversations</span></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="PDF report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span>Meta ads report</span><span class="w-dot"></span><span>Egypt</span></div><h3>Scriptwriting course campaign</h3><p class="w-brand">11:11 Production<span class="w-kpi">345 conversations at EGP 10.65 each</span></p></div></a>
 <a class="w" href="https://www.facebook.com/956356331090944/posts/1505202591650897" target="_blank" rel="noopener" data-type="ads"><div class="w-media"><img src="assets/work-compuart-1.jpg" alt="Custom PC Lead Campaign" loading="lazy"></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.5h-3c-3.3 0-4 2.4-4 4v2H8v3.4h2V22h4V11.9h2.7l.4-3.4H14z"/></svg></span><span>Lead campaign</span><span class="w-dot"></span><span>Egypt</span></div><h3>Custom PC Lead Campaign</h3><p class="w-brand">CompuArt<span class="w-kpi">630K+ views across 3 ad variations</span></p></div></a>
 <a class="w" href="https://www.instagram.com/tyresonlineuae/reel/DUyGcZiAUTH/" target="_blank" rel="noopener" data-type="video"><div class="w-media"><img src="work/DUyGcZiAUTH.jpg" alt="The AED 200 you &quot;saved&quot;" loading="lazy"></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Reel</span><span class="w-dot"></span><span>UAE</span></div><h3>The AED 200 you &quot;saved&quot;</h3><p class="w-brand">TyresOnline</p></div></a>
@@ -251,55 +377,163 @@ nav.open .links{display:flex;flex-direction:column;position:absolute;top:72px;le
 <a class="w" href="https://www.instagram.com/elmariamtravelagency/reel/DU5Vj1YjIkS/" target="_blank" rel="noopener" data-type="video"><div class="w-media"><img src="work/DU5Vj1YjIkS.jpg" alt="Ramadan Kareem" loading="lazy"></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>Reel</span><span class="w-dot"></span><span>Egypt</span></div><h3>Ramadan Kareem</h3><p class="w-brand">MTA Travel</p></div></a>
 <a class="w" href="https://www.linkedin.com/posts/nervehq_nervehq-onboarding-teams-activity-7518220315320066049--SR8" target="_blank" rel="noopener" data-type="video"><div class="w-media"><img src="assets/work-nerve-9.jpg" alt="Productive From Day One" loading="lazy"><span class="w-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zM9 9h2.9v1.7c.5-.9 1.6-2 3.6-2 3.3 0 4 2.1 4 5V21h-3v-6.6c0-1.5-.1-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></span><span>LinkedIn video</span><span class="w-dot"></span><span>Egypt</span></div><h3>Productive From Day One</h3><p class="w-brand">NerveHQ</p></div></a>
 <a class="w" href="https://www.tiktok.com/@darak.ksa/video/7628197262258310420" target="_blank" rel="noopener" data-type="ai video"><div class="w-media"><img src="work/7628197262258310420.jpg" alt="Coffee machine product video" loading="lazy"></div><div class="w-body"><div class="w-meta"><span class="w-plat" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3A6.2 6.2 0 1 1 10.4 9v3.3a3 3 0 1 0 2.9 3V3h3.3z"/></svg></span><span>AI video</span><span class="w-dot"></span><span>Saudi Arabia</span></div><h3>Coffee machine product video</h3><p class="w-brand">Darak</p></div></a></div>
-<div class="more"><button class="btn btn-ghost" id="moreBtn">Show all</button></div>
+<div class="more"><button class="btn btn-ghost mag" id="moreBtn">Show all</button></div>
 </div></section>
 
-<section id="now"><div class="wrap">
-<div class="head rv"><h2>Running right now</h2><p>Brands I handle end to end today.</p></div>
+<section class="pad" id="services"><div class="wrap">
+<div class="head"><h2 class="split-words">What I can do for you</h2><p>Open one to see what it means and the work that proves it.</p></div>
+<div class="svc">
+<div class="s"><button class="s-top" aria-expanded="false"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M13.5 14h3M7.5 17h3"/></svg></span><h3>Content plans</h3><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="s-body"><div><div class="in"><p>Monthly calendars with pillars, formats and captions in Arabic and English, built around the brand's sales moments like Ramadan, back to school or a launch.</p><a href="tyresonline_content_plan.pdf" target="_blank">TyresOnline Ramadan plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></div></div>
+<div class="s"><button class="s-top" aria-expanded="false"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M8 4.5v15M16 4.5v15M3.5 9.5H8M3.5 14.5H8M16 9.5h4.5M16 14.5h4.5"/></svg></span><h3>Short-form video</h3><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="s-body"><div><div class="in"><p>Ideas, hooks, scripts and shoot direction for reels and talking-head videos, then working with the editor until it's ready to post.</p><a href="#work" data-jump="video">Reels and videos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></div></div>
+<div class="s"><button class="s-top" aria-expanded="false"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><h3>Meta ads</h3><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="s-body"><div><div class="in"><p>Lead and messaging campaigns: the offer, the audience, the form, creative tests and a plain report of what worked and what didn't.</p><a href="paid_campaign_report_1111.pdf" target="_blank">11:11 campaign report <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></div></div>
+<div class="s"><button class="s-top" aria-expanded="false"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></span><h3>AI product visuals</h3><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="s-body"><div><div class="in"><p>Product stills and reels made from real product photos, so the product on screen is the one the customer actually gets.</p><a href="ai-cases.html">AI reel breakdowns <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></div></div>
+<div class="s"><button class="s-top" aria-expanded="false"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><h3>Brand strategy</h3><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="s-body"><div><div class="in"><p>Audience, positioning and tone of voice for a launch or a new market, written so a whole team can follow it.</p><a href="https://drive.google.com/file/d/1ofyDsMPeuynmiC-nVcT2rOlAGccxwxdl/view" target="_blank">TyresOnline KSA &amp; Egypt <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></div></div>
+<div class="s"><button class="s-top" aria-expanded="false"><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><h3>Monthly reporting</h3><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="s-body"><div><div class="in"><p>One report from Meta, GA4 and the CRM: what we spent, what came back, and what to change next month.</p><a href="compuart-case.html">CompuArt case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></div></div>
+</div>
+<div class="tools"><b>Tools I use</b><span>Meta Ads Manager</span><span>Meta Business Suite</span><span>GA4</span><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Perplexity</span><span>Nano Banana</span><span>Higgsfield</span><span>Kling</span><span>Seedance</span></div>
+</div></section>
+
+<section class="pad" id="now" style="padding-top:20px"><div class="wrap">
+<div class="head"><h2 class="split-words">Running right now</h2><p>Brands I handle end to end today.</p></div>
 <div class="brands">
-<div class="brand rv"><img src="assets/mark-compuart.jpg" alt="CompuArt"><h3>CompuArt</h3><div class="r">General Marketer, the only in-house marketer</div><div class="d">Jul 2026 to now</div><p>PC builds and components for gamers and students, hardware and IT services for companies. Content strategy, the monthly calendar, paid campaigns and about 40 short videos a month with the editor.</p><a href="https://www.facebook.com/956356331090944" target="_blank">Facebook page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
-<div class="brand rv"><img src="assets/mark-nervehq.jpg" alt="NerveHQ"><h3>NerveHQ</h3><div class="r">Content and campaigns, part of CompuArt</div><div class="d">Jul 2026 to now</div><p>An AI system for business owners, marketed as its own brand. B2B content for owners and managers, explainer videos and lead campaigns.</p><a href="https://www.linkedin.com/company/122044568/" target="_blank">LinkedIn page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
-<div class="brand rv"><img src="assets/mark-mimi-s-dough.jpg" alt="Mimi's Dough"><h3>Mimi's Dough</h3><div class="r">Social media, freelance</div><div class="d">May 2026 to now</div><p>A bakery brand. I plan the month, run the pages and the ads, and make the AI product images and short videos.</p><a href="https://www.instagram.com/mimisdough1/" target="_blank">Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+<div class="brand"><img src="assets/mark-compuart.jpg" alt="CompuArt"><h3>CompuArt</h3><div class="r">General Marketer, the only in-house marketer</div><div class="d">Jul 2026 to now</div><p>PC builds and components for gamers and students, hardware and IT services for companies. Content strategy, the monthly calendar, paid campaigns and about 40 short videos a month with the editor.</p><a href="https://www.facebook.com/956356331090944" target="_blank">Facebook page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+<div class="brand"><img src="assets/mark-nervehq.jpg" alt="NerveHQ"><h3>NerveHQ</h3><div class="r">Content and campaigns, part of CompuArt</div><div class="d">Jul 2026 to now</div><p>An AI system for business owners, marketed as its own brand. B2B content for owners and managers, explainer videos and lead campaigns.</p><a href="https://www.linkedin.com/company/122044568/" target="_blank">LinkedIn page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+<div class="brand"><img src="assets/mark-mimi-s-dough.jpg" alt="Mimi's Dough"><h3>Mimi's Dough</h3><div class="r">Social media, freelance</div><div class="d">May 2026 to now</div><p>A bakery brand. I plan the month, run the pages and the ads, and make the AI product images and short videos.</p><a href="https://www.instagram.com/mimisdough1/" target="_blank">Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
 </div>
 </div></section>
 
-<section id="services"><div class="wrap">
-<div class="head rv"><h2>What I can do for you</h2><p>Each one links to work you can check.</p></div>
-<div class="svc rv">
-<div class="s"><div class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M13.5 14h3M7.5 17h3"/></svg></div><h3>Content plans</h3><p>Monthly calendars with pillars, formats and captions in Arabic and English, built around the brand's sales moments.</p><p class="proof"><a href="tyresonline_content_plan.pdf" target="_blank">TyresOnline Ramadan plan</a></p></div>
-<div class="s"><div class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M8 4.5v15M16 4.5v15M3.5 9.5H8M3.5 14.5H8M16 9.5h4.5M16 14.5h4.5"/></svg></div><h3>Short-form video</h3><p>Ideas, scripts and shoot direction for reels and talking-head videos, then working with the editor until it's ready to post.</p><p class="proof"><a href="#work" data-jump="video">Reels and videos</a></p></div>
-<div class="s"><div class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div><h3>Meta ads</h3><p>Lead and messaging campaigns: offer, audience, forms, creative tests and a plain report of what worked.</p><p class="proof"><a href="paid_campaign_report_1111.pdf" target="_blank">11:11 campaign report</a></p></div>
-<div class="s"><div class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></div><h3>AI product visuals</h3><p>Product stills and reels made from real product photos, so the product on screen is the one the customer gets.</p><p class="proof"><a href="ai-cases.html">AI reel breakdowns</a></p></div>
-<div class="s"><div class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div><h3>Brand strategy</h3><p>Audience, positioning and tone of voice for a launch or a new market, written so a team can follow it.</p><p class="proof"><a href="https://drive.google.com/file/d/1ofyDsMPeuynmiC-nVcT2rOlAGccxwxdl/view" target="_blank">TyresOnline KSA &amp; Egypt</a></p></div>
-<div class="s"><div class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Monthly reporting</h3><p>One report from Meta, GA4 and the CRM: what we spent, what came back, and what to change next month.</p><p class="proof"><a href="compuart-case.html">CompuArt case study</a></p></div>
-</div>
-<div class="tools rv"><b>Tools I use</b><span>Meta Ads Manager</span><span>Meta Business Suite</span><span>GA4</span><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Perplexity</span><span>Nano Banana</span><span>Higgsfield</span><span>Kling</span><span>Seedance</span></div>
-</div></section>
-
-<section class="contact" id="contact"><div class="wrap">
-<h2 class="rv">Need someone to run your content and ads? <span>Let's talk.</span></h2>
-<div class="btns rv"><a class="btn btn-main" href="mailto:Abdullahmahmoud907@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Abdullahmahmoud907@gmail.com</a><a class="btn btn-ghost" href="tel:+201112428862"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3.5h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 6.8 6.8l1.4-2.2 4.5 1.5V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>+20 111 242 8862</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/abdullah-mahmoudd/" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zM9 9h2.9v1.7c.5-.9 1.6-2 3.6-2 3.3 0 4 2.1 4 5V21h-3v-6.6c0-1.5-.1-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg>LinkedIn</a></div>
-</div></section>
+<section class="contact" id="contact">
+<div class="c-marq" id="cm"><span>Let's talk </span><em>Let's talk </em><span>Let's talk </span><em>Let's talk </em></div>
+<div class="wrap"><p>Need someone to plan your content, run your Meta ads and tell you honestly what's working? I'm open to new roles, on-site in Cairo or remote.</p>
+<div class="btns"><a class="btn btn-main mag" href="mailto:Abdullahmahmoud907@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Abdullahmahmoud907@gmail.com</a><a class="btn btn-ghost mag" href="tel:+201112428862"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3.5h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 6.8 6.8l1.4-2.2 4.5 1.5V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>+20 111 242 8862</a><a class="btn btn-ghost mag" href="https://www.linkedin.com/in/abdullah-mahmoudd/" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zM9 9h2.9v1.7c.5-.9 1.6-2 3.6-2 3.3 0 4 2.1 4 5V21h-3v-6.6c0-1.5-.1-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg>LinkedIn</a></div></div>
+</section>
 <footer><div class="wrap"><span>&copy; 2026 Abdullah Mahmoud</span><span>Cairo, Egypt</span></div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-const nav=document.getElementById('nav'),burger=nav.querySelector('.burger');
-addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>20),{passive:true});
-burger.addEventListener('click',()=>{nav.classList.toggle('open');burger.setAttribute('aria-expanded',nav.classList.contains('open'))});
-document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+(()=>{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,raw=el.dataset.n,m=raw.match(/^([+-]?)([\d.,]+)(.*)$/);if(!m||reduce)return;const t=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,comma=m[2].includes(','),t0=performance.now();const f=n=>dec?n.toFixed(dec):(comma?Math.round(n).toLocaleString('en-US'):Math.round(n));const step=now=>{const p=Math.min(1,(now-t0)/1300),v=t*(1-Math.pow(1-p,3));el.textContent=m[1]+f(v)+m[3];if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
-document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
-const cards=[...document.querySelectorAll('.w')],btns=[...document.querySelectorAll('.filters button')],moreBtn=document.getElementById('moreBtn');let filt='all',all=false;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const hasG=!!window.gsap;
+if(hasG)gsap.registerPlugin(ScrollTrigger);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* smooth scroll */
+let lenis=null;
+if(!reduce&&window.Lenis&&hasG){lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);lenis.stop()}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();closeMenu();lenis?lenis.scrollTo(t,{offset:0}):t.scrollIntoView({behavior:'smooth'})}));
+
+/* cursor */
+const cur=$('.cur'),ring=$('.cur-ring');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+if(fine){(function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;cur.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
+document.addEventListener('pointerover',e=>{const t=e.target.closest('.w,.case,[data-cur]');if(t){ring.classList.add('big');ring.querySelector('span').textContent=t.dataset.cur||'View'}});
+document.addEventListener('pointerout',e=>{const t=e.target.closest('.w,.case,[data-cur]');if(t&&!t.contains(e.relatedTarget))ring.classList.remove('big')})}
+
+/* magnetic buttons */
+if(fine)$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`});b.addEventListener('pointerleave',()=>{b.style.transition='transform .5s cubic-bezier(.2,.7,.1,1)';b.style.transform='';setTimeout(()=>b.style.transition='',500)})});
+
+/* case spotlight */
+$$('.case').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+
+/* menu */
+const menu=$('#menu');function closeMenu(){menu.classList.remove('open')}
+$('#burger').onclick=()=>menu.classList.add('open');$('#mx').onclick=closeMenu;
+
+/* rotating words */
+const words=['content people watch','ads that bring leads','plans teams follow','AI product visuals','reports that say why'];let wi=0;const rot=$('#rot');
+setInterval(()=>{wi=(wi+1)%words.length;const old=rot.querySelector('b'),nw=document.createElement('b');nw.textContent=words[wi];rot.appendChild(nw);
+if(hasG&&!reduce){gsap.fromTo(nw,{yPercent:110},{yPercent:0,duration:.6,ease:'power3.out'});gsap.to(old,{yPercent:-110,duration:.6,ease:'power3.out',onComplete:()=>old.remove()})}else old.remove()},2400);
+
+/* hero intro animation */
+function heroIn(){if(!hasG||reduce)return;gsap.from('.hero h1 .ln>span',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.12});gsap.from('.hero-in',{y:30,opacity:0,duration:1,ease:'power3.out',stagger:.1,delay:.35});gsap.from('.chip',{scale:.6,opacity:0,duration:.9,ease:'back.out(1.8)',stagger:.12,delay:.8})}
+
+/* gate */
+const gate=$('#gate'),dot=$('#dot'),zf=$('#zf');let entered=false;
+function enter(){if(entered)return;entered=true;document.body.classList.remove('locked');
+if(!hasG||reduce){gate.remove();heroIn();return}
+const r=dot.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+const s=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))/42*1.1;
+gsap.set(zf,{left:cx,top:cy});
+gsap.timeline().to(dot,{scale:.85,duration:.15}).to(zf,{scale:s,duration:.75,ease:'power3.in'},'<.05').set(gate,{display:'none'}).to(zf,{opacity:0,duration:.55,ease:'power2.out',onStart:()=>{heroIn();lenis&&lenis.start()}}).add(()=>{zf.remove();ScrollTrigger.refresh()})}
+if(reduce||!hasG){gate.remove();document.body.classList.remove('locked')}
+else{
+gsap.from('#gate .g-text p',{y:40,opacity:0,duration:1,ease:'power3.out',stagger:.2});
+gsap.from(dot,{scale:0,duration:.9,ease:'back.out(2)',delay:.6});
+if(fine){$('#ghint').textContent='Click the dot to start';gate.addEventListener('pointermove',e=>{const r=dot.getBoundingClientRect(),cx=r.left+r.width/2-gsap.getProperty(dot,'x'),cy=r.top+r.height/2-gsap.getProperty(dot,'y');gsap.to(dot,{x:(e.clientX-cx)*.25,y:(e.clientY-cy)*.25,duration:.8,ease:'power3.out'})})}
+dot.addEventListener('click',enter);$('#skip').addEventListener('click',enter);
+addEventListener('keydown',e=>{if(!entered&&(e.key==='Enter'||e.key===' '))enter()});
+gate.addEventListener('wheel',()=>{},{passive:true});
+}
+
+/* hero photo tilt + chips parallax (mouse on desktop, scroll on touch) */
+const stage=$('#stage'),photo=$('#photo'),chips=$$('.chip');
+if(hasG&&!reduce){
+if(fine){$('.hero').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;gsap.to(photo,{rotateY:x*14,rotateX:-y*14,duration:.8,ease:'power3.out'});chips.forEach(c=>{const d=+c.dataset.depth;gsap.to(c,{x:x*d,y:y*d,duration:1,ease:'power3.out'})})})}
+else{chips.forEach(c=>gsap.to(c,{y:+c.dataset.depth*1.4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}))}
+gsap.to(photo,{scale:.88,opacity:.4,ease:'none',scrollTrigger:{trigger:'.hero',start:'center center',end:'bottom top',scrub:true}});
+}
+
+/* chapter 1: pinned counter */
+if(hasG&&!reduce){
+const steps=$$('.step'),bign=$('#bign'),bigl=$('#bigl'),o={v:1};
+const tl=gsap.timeline({scrollTrigger:{trigger:'.ch1',start:'top top',end:'+=220%',pin:true,scrub:.6}});
+tl.to('#bar',{width:'100%',ease:'none',duration:4},0);
+tl.to(o,{v:39,ease:'power1.in',duration:4,onUpdate:()=>{const v=Math.round(o.v);bign.textContent=v;bigl.textContent=v==1?'video a month':'videos a month'}},0);
+tl.fromTo(bign,{scale:.7},{scale:1,duration:4,ease:'none'},0);
+steps.forEach((s,i)=>{tl.fromTo(s,{opacity:0,y:40},{opacity:1,y:0,duration:.4},i);if(i<steps.length-1)tl.to(s,{opacity:0,y:-40,duration:.4},i+.75)});
+}else{$$('.step').forEach((s,i)=>{s.style.position='static';s.style.opacity=1;s.style.marginBottom='18px'});$('.steps').style.height='auto';$('#bign').textContent='39';$('#bigl').textContent='videos in November'}
+
+/* counters */
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,raw=el.dataset.n,m=raw.match(/^([+-]?)([\d.,]+)(.*)$/);if(!m||reduce)return;const t=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,comma=m[2].includes(','),t0=performance.now();const f=n=>dec?n.toFixed(dec):(comma?Math.round(n).toLocaleString('en-US'):Math.round(n));const step=now=>{const p=Math.min(1,(now-t0)/1400),v=t*(1-Math.pow(1-p,3));el.textContent=m[1]+f(v)+m[3];if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+$$('[data-n]').forEach(el=>co.observe(el));
+
+if(hasG&&!reduce){
+/* results rise */
+gsap.from('.res',{y:60,opacity:0,stagger:.12,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.results',start:'top 80%'}});
+/* markets */
+gsap.fromTo('#mk1',{xPercent:0},{xPercent:-30,ease:'none',scrollTrigger:{trigger:'.markets',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.fromTo('#mk2',{xPercent:-30},{xPercent:0,ease:'none',scrollTrigger:{trigger:'.markets',start:'top bottom',end:'bottom top',scrub:true}});
+/* horizontal reel */
+const track=$('#track'),cardsR=$$('.r-card'),rc=$('#rc');
+const dist=()=>track.scrollWidth-innerWidth+60;
+const hs=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.reel',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true,onUpdate:s=>{rc.textContent=String(Math.min(cardsR.length,1+Math.floor(s.progress*cardsR.length))).padStart(2,'0')}}});
+cardsR.forEach(c=>{gsap.fromTo(c,{scale:.82,rotate:3,opacity:.5},{scale:1,rotate:0,opacity:1,ease:'none',scrollTrigger:{trigger:c,containerAnimation:hs,start:'left 100%',end:'left 55%',scrub:true}});
+const img=c.querySelector('.w-media img');if(img)gsap.fromTo(img,{scale:1.35},{scale:1,ease:'none',scrollTrigger:{trigger:c,containerAnimation:hs,start:'left 100%',end:'right 0%',scrub:true}})});
+const bars=$$('.rp-bars span');if(bars.length)gsap.from(bars,{scaleY:0,stagger:.12,duration:.8,ease:'power3.out',scrollTrigger:{trigger:bars[0].closest('.w'),containerAnimation:hs,start:'left 80%'}});
+/* split word headings */
+$$('.split-words').forEach(h=>{h.innerHTML=h.textContent.split(' ').map(w=>`<span class="wd"><span>${w}</span></span>`).join(' ');gsap.from(h.querySelectorAll('.wd>span'),{yPercent:110,duration:.9,ease:'power4.out',stagger:.07,scrollTrigger:{trigger:h,start:'top 85%'}})});
+/* case cards zoom in */
+$$('.zc').forEach((c,i)=>gsap.fromTo(c,{scale:.86,y:60,opacity:0},{scale:1,y:0,opacity:1,duration:1,ease:'power3.out',delay:(i%3)*.1,scrollTrigger:{trigger:c,start:'top 90%'}}));
+/* service rows */
+gsap.from('.s',{x:-50,opacity:0,stagger:.08,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.svc',start:'top 80%'}});
+gsap.from('.brand',{y:50,opacity:0,stagger:.12,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.brands',start:'top 85%'}});
+gsap.from('.tools span',{y:20,opacity:0,stagger:.03,duration:.5,scrollTrigger:{trigger:'.tools',start:'top 90%'}});
+/* contact marquee */
+gsap.fromTo('#cm',{xPercent:0},{xPercent:-40,ease:'none',scrollTrigger:{trigger:'.contact',start:'top bottom',end:'bottom top',scrub:true}});
+}
+
+/* grid images zoom on enter */
+const zo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&hasG&&!reduce){const img=e.target.querySelector('.w-media img');gsap.fromTo(e.target,{y:40,opacity:0},{y:0,opacity:1,duration:.7,ease:'power3.out'});if(img)gsap.fromTo(img,{scale:1.25},{scale:1,duration:1.2,ease:'power3.out',clearProps:'transform'});zo.unobserve(e.target)}}),{threshold:.15});
+
+/* filters + show more */
+const cards=$$('#grid .w'),btns=$$('.filters button'),moreBtn=$('#moreBtn');let filt='all',all=false;
 const has=(c,f)=>f=='all'||c.dataset.type.split(' ').includes(f);
 btns.forEach(b=>b.insertAdjacentHTML('beforeend','<sup>'+cards.filter(c=>has(c,b.dataset.f)).length+'</sup>'));
-function render(){const match=cards.filter(c=>has(c,filt));cards.forEach(c=>{c.hidden=true;c.classList.remove('in')});match.forEach((c,i)=>{if(all||i<9){c.hidden=false;c.style.animationDelay=(i%9)*40+'ms';void c.offsetWidth;c.classList.add('in')}});moreBtn.parentElement.hidden=match.length<=9;moreBtn.textContent=all?'Show less':'Show all '+match.length}
-btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));filt=b.dataset.f;all=false;render()}));
-moreBtn.addEventListener('click',()=>{all=!all;render();if(!all)document.getElementById('work').scrollIntoView()});
-document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',()=>{const b=btns.find(x=>x.dataset.f==a.dataset.jump);b&&b.click()}));
-render();
+function render(anim){const match=cards.filter(c=>has(c,filt));cards.forEach(c=>c.hidden=true);match.forEach((c,i)=>{if(all||i<9){c.hidden=false;if(anim&&hasG&&!reduce)gsap.fromTo(c,{y:30,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.5,delay:(i%9)*.04,ease:'power3.out'});else zo.observe(c)}});moreBtn.parentElement.hidden=match.length<=9;moreBtn.textContent=all?'Show less':'Show all '+match.length;if(hasG)ScrollTrigger.refresh()}
+btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));filt=b.dataset.f;all=false;render(true)}));
+moreBtn.addEventListener('click',()=>{all=!all;render(true);if(!all)(lenis?lenis.scrollTo('#work'):$('#work').scrollIntoView())});
+$$('[data-jump]').forEach(a=>a.addEventListener('click',()=>{const b=btns.find(x=>x.dataset.f==a.dataset.jump);b&&b.click()}));
+render(false);
+
+/* services accordion */
+$$('.s-top').forEach(b=>b.addEventListener('click',()=>{const s=b.parentElement,open=!s.classList.contains('open');$$('.s').forEach(x=>{x.classList.remove('open');x.querySelector('.s-top').setAttribute('aria-expanded','false')});if(open){s.classList.add('open');b.setAttribute('aria-expanded','true')}setTimeout(()=>hasG&&ScrollTrigger.refresh(),550)}));
+$$('.s')[0].classList.add('open');$$('.s-top')[0].setAttribute('aria-expanded','true');
+
+addEventListener('load',()=>hasG&&ScrollTrigger.refresh());
+})();
 </script>
 </body>
 </html>
