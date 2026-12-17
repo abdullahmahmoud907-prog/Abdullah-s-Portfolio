@@ -7,7 +7,7 @@
 <meta name="description" content="Abdullah Mahmoud, marketing and content specialist in Cairo. Content, Meta ad campaigns and content plans for brands in Egypt, the UAE and Saudi Arabia.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800,900&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Instrument+Serif:ital@1&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0E1318;--surface:#161D25;--surface2:#1F2934;--line:#2A3541;--text:#F1EDE6;--muted:#98A3AE;--amber:#F5A623;--amber-ink:#1A1206;--display:'Cabinet Grotesk',system-ui,sans-serif;--body:'Satoshi',system-ui,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -77,8 +77,8 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:7
 .nl.ar span+span{margin:0}
 .nl.base.out{opacity:0}
 .rot{font-family:var(--display);font-weight:800;font-size:clamp(24px,3vw,38px);margin:26px 0 14px;display:flex;gap:.3em;flex-wrap:wrap;line-height:1.15}
-.rot-box{position:relative;display:inline-block;overflow:hidden;height:1.15em;min-width:9em;vertical-align:bottom}
-.rot-box b{position:absolute;left:0;top:0;white-space:nowrap;color:var(--amber);font-weight:800}
+.rot-box{position:relative;display:inline-block;overflow:hidden;height:1.25em;vertical-align:bottom;transition:width .55s cubic-bezier(.2,.7,.1,1)}
+.rot-box b{position:absolute;left:0;top:0;white-space:nowrap;color:var(--amber);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.22em;line-height:1;letter-spacing:-.01em;padding-right:.08em}
 .intro{color:var(--muted);max-width:520px}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px;border:0;background:none;will-change:transform}
@@ -256,7 +256,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .hero{padding:96px 0 70px}.hero .wrap{grid-template-columns:1fr;gap:44px}.stage{max-width:330px;margin:0 auto}.chip.c1{left:-14px}.chip.c2{right:-12px}.chip.c3{left:-8px}
 .ch1 .wrap{grid-template-columns:1fr;gap:10px}.steps{height:190px}
 .cases-grid,.work-grid,.brands{grid-template-columns:1fr}.w-media{aspect-ratio:1/1}.r-card .w-media{aspect-ratio:4/5}
-.s-body .in{padding-left:0}.rot{font-size:24px}.rot-box{display:block;width:100%;min-width:0}.reel{padding-top:70px}.reel-head h2{font-size:38px}.reel-head{margin-bottom:22px}.s-top{gap:14px}.s-ic svg{width:26px;height:26px}.res strong{font-size:40px}}
+.s-body .in{padding-left:0}.rot{font-size:24px}.reel{padding-top:70px}.reel-head h2{font-size:38px}.reel-head{margin-bottom:22px}.s-top{gap:14px}.s-ic svg{width:26px;height:26px}.res strong{font-size:40px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -457,7 +457,8 @@ $('#burger').onclick=()=>menu.classList.add('open');$('#mx').onclick=closeMenu;
 
 /* rotating words */
 const words=['content people watch','ads that bring leads','plans teams follow','AI product visuals','reports that say why'];let wi=0;const rot=$('#rot');
-setInterval(()=>{wi=(wi+1)%words.length;const old=rot.querySelector('b'),nw=document.createElement('b');nw.textContent=words[wi];rot.appendChild(nw);
+const fit=b=>{rot.style.width=Math.ceil(b.getBoundingClientRect().width)+'px'};document.fonts.ready.then(()=>fit(rot.querySelector('b')));addEventListener('resize',()=>fit(rot.querySelector('b:last-child')));
+setInterval(()=>{wi=(wi+1)%words.length;const old=rot.querySelector('b'),nw=document.createElement('b');nw.textContent=words[wi];rot.appendChild(nw);fit(nw);
 if(hasG&&!reduce){gsap.fromTo(nw,{yPercent:110},{yPercent:0,duration:.6,ease:'power3.out'});gsap.to(old,{yPercent:-110,duration:.6,ease:'power3.out',onComplete:()=>old.remove()})}else old.remove()},2400);
 
 /* name style cycle: grotesk -> handwritten -> arabic */
